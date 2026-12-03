@@ -2,10 +2,15 @@ package models;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import static org.junit.jupiter.api.Assertions.*; //Added
 import org.junit.jupiter.api.Test;
 
 import sudoku.model.models.SudokuField;
+
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SudokuFieldTest {
 
@@ -27,4 +32,31 @@ public class SudokuFieldTest {
             assertTrue(field3.compareTo(field1) > 0);
         });
     }
+
+    //My test!!
+    @Test
+    void removedListenerDoesNotRecieveUpdates() {
+        SudokuField field = new SudokuField(1);
+
+        List<PropertyChangeEvent> events = new ArrayList<>();
+
+        PropertyChangeListener listener = events::add;
+
+        field.addPropertyChangeListener(listener);
+
+        field.setValue(2);
+
+        assertEquals(1, events.size());
+
+        //Now remove it
+
+        field.removePropertyChangeListener(listener);
+
+        field.setValue(3);
+
+        assertEquals(1, events.size());
+
+    }
+
+
 }
